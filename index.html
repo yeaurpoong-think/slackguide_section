@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slack 사이드바 섹션 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --slack-purple: #4A154B;
+    --slack-aubergine: #3F0E40;
+    --accent: #ECB22E;
+    --accent2: #E01E5A;
+    --accent3: #2EB67D;
+    --accent4: #36C5F0;
+    --bg: #F8F5FF;
+    --surface: #FFFFFF;
+    --text-primary: #1a1a2e;
+    --text-secondary: #5c5c7a;
+    --text-muted: #9090a8;
+    --border: #e8e4f0;
+    --step-bg: #fdfbff;
+  }
+
+  body {
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--slack-aubergine);
+    padding: 64px 40px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(236,178,46,0.12);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(54,197,240,0.08);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .header-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(236,178,46,0.4);
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  header h1 span { color: var(--accent); }
+  header p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  /* ── Main content ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+
+  /* ── Section label ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  /* ── What is section ── */
+  .what-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 48px;
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .what-icon {
+    width: 56px; height: 56px;
+    background: var(--slack-aubergine);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .what-card h2 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .what-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.75; }
+  .what-card p strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ── Steps ── */
+  .steps-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .steps-sub {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+  }
+  .step {
+    background: var(--step-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 28px 28px 24px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    align-items: start;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .step:hover {
+    box-shadow: 0 8px 32px rgba(74,21,75,0.08);
+    transform: translateY(-2px);
+  }
+  .step-num {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .num-purple { background: #f0e8f0; color: var(--slack-purple); }
+  .num-yellow { background: #fef7e0; color: #b07d00; }
+  .num-green  { background: #e4f8f0; color: #0e6e4a; }
+  .num-blue   { background: #e0f5fc; color: #0a6e8a; }
+  .num-pink   { background: #fde8ef; color: #a01040; }
+
+  .step-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .step-body p  { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+  .step-body p strong { color: var(--text-primary); font-weight: 600; }
+
+  .step-path {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f3eef8;
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slack-purple);
+  }
+  .step-path span { color: var(--text-muted); font-weight: 400; }
+
+  .step-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #fffbea;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #7c5e00;
+    line-height: 1.6;
+  }
+
+  /* ── Mockup sidebar ── */
+  .mockup-section {
+    margin: 56px 0;
+  }
+  .mockup-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .mockup-bar {
+    background: var(--slack-aubergine);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mockup-dots { display: flex; gap: 6px; }
+  .mockup-dots span {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+  .d1 { background: #FF5F57; }
+  .d2 { background: #FEBC2E; }
+  .d3 { background: #28C840; }
+  .mockup-title {
+    color: rgba(255,255,255,0.5);
+    font-size: 12px;
+    margin-left: 4px;
+  }
+  .mockup-body {
+    display: flex;
+    min-height: 380px;
+  }
+  .sidebar {
+    width: 220px;
+    background: var(--slack-purple);
+    padding: 16px 0;
+    flex-shrink: 0;
+  }
+  .sidebar-workspace {
+    padding: 0 16px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 10px;
+  }
+  .ws-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .ws-status {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+  .sidebar-section { margin-bottom: 4px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 16px;
+    cursor: pointer;
+  }
+  .section-header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.02em;
+  }
+  .section-chevron {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+  }
+  .section-add {
+    font-size: 16px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1;
+  }
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 16px 4px 24px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    cursor: pointer;
+    border-radius: 4px;
+    margin: 0 4px;
+  }
+  .sidebar-item:hover, .sidebar-item.active {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+  }
+  .sidebar-item.active { font-weight: 600; }
+  .item-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .item-unread { color: #fff; font-weight: 600; }
+  .unread-badge {
+    margin-left: auto;
+    background: var(--accent2);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 100px;
+  }
+  .section-highlight {
+    position: relative;
+  }
+  .section-highlight::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .mockup-content {
+    flex: 1;
+    padding: 32px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mockup-content-inner {
+    text-align: center;
+  }
+  .mockup-content-inner .emoji { font-size: 40px; margin-bottom: 12px; }
+  .mockup-content-inner p { font-size: 13px; color: var(--text-muted); }
+
+  /* ── Tips grid ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+  }
+  .tip-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .tip-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .tip-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+  /* ── Recommend examples ── */
+  .examples-title {
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 8px; margin-top: 56px;
+  }
+  .examples-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 28px; }
+
+  .example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .example-card {
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid transparent;
+  }
+  .ex1 { background: #f5eef8; border-color: #dfc8e2; }
+  .ex2 { background: #e8f4fe; border-color: #b8d8f8; }
+  .ex3 { background: #e4f8f0; border-color: #a8e4cc; }
+  .ex4 { background: #fef7e0; border-color: #fde68a; }
+
+  .example-card h4 {
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .ex1 h4 { color: var(--slack-purple); }
+  .ex2 h4 { color: #185fa5; }
+  .ex3 h4 { color: #0e6e4a; }
+  .ex4 h4 { color: #7c5e00; }
+
+  .example-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text-secondary);
+    padding: 3px 0;
+  }
+  .example-item::before { content: '#'; font-weight: 600; font-size: 11px; opacity: 0.5; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--slack-aubergine);
+    padding: 32px 40px;
+    text-align: center;
+  }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.4); }
+  footer strong { color: rgba(255,255,255,0.7); }
+
+  /* ── Animations ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .step:nth-child(1) { animation-delay: 0.05s; }
+  .step:nth-child(2) { animation-delay: 0.12s; }
+  .step:nth-child(3) { animation-delay: 0.19s; }
+  .step:nth-child(4) { animation-delay: 0.26s; }
+  .step:nth-child(5) { animation-delay: 0.33s; }
+
+  @media (max-width: 600px) {
+    .what-card { flex-direction: column; gap: 16px; }
+    .mockup-body { flex-direction: column; }
+    .sidebar { width: 100%; }
+    header { padding: 40px 20px 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-tag">Slack 가이드</div>
+    <h1>사이드바 <span>섹션</span>을<br>내 방식으로 정리하기</h1>
+    <p>채널이 많아질수록 사이드바가 복잡해져요. 섹션을 만들면 채널을 주제별로 묶어 깔끔하게 정리할 수 있어요.</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- What is section -->
+  <div class="what-card fade-in" style="animation-delay:0.1s">
+    <div class="what-icon">🗂️</div>
+    <div>
+      <h2>섹션이 뭔가요?</h2>
+      <p>
+        Slack 왼쪽 사이드바에 채널들을 <strong>폴더처럼 묶어서 보여주는 그룹</strong>이에요.<br>
+        예를 들어 "📢 공지", "💬 팀 대화", "🔧 프로젝트"처럼 나눌 수 있고,
+        접고 펼치기도 자유롭게 돼요.<br>
+        <strong>나만 보이는 설정</strong>이라 팀원에게 영향을 주지 않아요.
+      </p>
+    </div>
+  </div>
+
+  <!-- Steps -->
+  <p class="section-label">만드는 법 — 단계별 따라하기</p>
+  <p class="steps-sub">총 5단계예요. 3분이면 충분해요!</p>
+
+  <div class="step fade-in">
+    <div class="step-num num-purple">1</div>
+    <div class="step-body">
+      <h3>사이드바에서 채널 이름을 마우스 오른쪽 버튼으로 클릭</h3>
+      <p>채널 위에 커서를 올리면 채널 이름이 나타나요. 거기서 <strong>우클릭</strong>하면 메뉴가 열려요.<br>모바일에서는 채널 이름을 <strong>꾹 누르면</strong> 같은 메뉴가 나와요.</p>
+      <div class="step-tip">💡 채널이 아직 없다면 먼저 채널에 들어간 뒤 우클릭 해보세요.</div>
+    </div>
+  </div>
+
+  <div class="step fade-in">
+    <div class="step-num num-yellow">2</div>
+    <div class="step-body">
+      <h3>"섹션으로 이동" 클릭 → "새 섹션 만들기" 선택</h3>
+      <p>메뉴에서 <strong>"섹션으로 이동(Move to section)"</strong> 항목을 클릭하면 서브메뉴가 나와요.<br>처음에는 섹션이 없으니 <strong>"새 섹션 만들기(Create a new section)"</strong> 를 선택하세요.</p>
+      <div class="step-path">사이드바 채널 → 우클릭 <span>→</span> 섹션으로 이동 <span>→</span> 새 섹션 만들기</div>
+    </div>
+  </div>
+
+  <div class="step fade-in">
+    <div class="step-num num-green">3</div>
+    <div class="step-body">
+      <h3>섹션 이름 입력 후 Enter</h3>
+      <p>원하는 이름을 입력하세요. <strong>이모지를 앞에 붙이면</strong> 한눈에 구분하기 좋아요.</p>
+      <div class="step-tip">✨ 예시: 📢 공지채널 &nbsp;|&nbsp; 💬 팀대화 &nbsp;|&nbsp; 🔧 프로젝트 &nbsp;|&nbsp; 📁 참고용</div>
+    </div>
+  </div>
+
+  <div class="step fade-in">
+    <div class="step-num num-blue">4</div>
+    <div class="step-body">
+      <h3>다른 채널도 같은 섹션으로 옮기기</h3>
+      <p>섹션이 만들어졌으면 다른 채널도 우클릭 → <strong>"섹션으로 이동"</strong> → 방금 만든 섹션 이름 클릭.<br>드래그 앤 드롭으로도 옮길 수 있어요.</p>
+      <div class="step-tip">💡 채널을 드래그해서 섹션 이름 위에 올려놓으면 자동으로 들어가요.</div>
+    </div>
+  </div>
+
+  <div class="step fade-in">
+    <div class="step-num num-pink">5</div>
+    <div class="step-body">
+      <h3>섹션 이름 클릭으로 접기 / 펼치기</h3>
+      <p>섹션 이름 옆 <strong>▼ 화살표</strong>를 클릭하면 채널 목록이 접혀요.<br>자주 안 보는 섹션은 접어두면 사이드바가 훨씬 깔끔해요.</p>
+      <div class="step-tip">🎯 섹션 이름 위에 마우스를 올리면 <strong>편집 · 삭제 버튼</strong>도 나와요.</div>
+    </div>
+  </div>
+
+  <!-- Mockup -->
+  <div class="mockup-section">
+    <p class="section-label">완성된 사이드바 모습</p>
+    <div class="mockup-wrap">
+      <div class="mockup-bar">
+        <div class="mockup-dots">
+          <span class="d1"></span><span class="d2"></span><span class="d3"></span>
+        </div>
+        <span class="mockup-title">Slack — 우리 회사</span>
+      </div>
+      <div class="mockup-body">
+        <div class="sidebar">
+          <div class="sidebar-workspace">
+            <div class="ws-name">우리 회사</div>
+            <div class="ws-status">🟢 활성 상태</div>
+          </div>
+
+          <!-- 공지 섹션 -->
+          <div class="sidebar-section section-highlight">
+            <div class="section-header">
+              <div class="section-header-left">
+                <span>▾</span> 📢 공지
+              </div>
+              <span class="section-add">+</span>
+            </div>
+            <div class="sidebar-item item-unread">
+              <span class="item-dot" style="background:#ECB22E"></span>
+              general
+              <span class="unread-badge">3</span>
+            </div>
+            <div class="sidebar-item">
+              <span class="item-dot" style="background:rgba(255,255,255,0.3)"></span>
+              공지사항
+            </div>
+          </div>
+
+          <!-- 팀 대화 섹션 -->
+          <div class="sidebar-section" style="margin-top:8px">
+            <div class="section-header">
+              <div class="section-header-left">
+                <span>▾</span> 💬 팀 대화
+              </div>
+              <span class="section-add">+</span>
+            </div>
+            <div class="sidebar-item active">
+              <span class="item-dot" style="background:#2EB67D"></span>
+              마케팅팀
+            </div>
+            <div class="sidebar-item">
+              <span class="item-dot" style="background:rgba(255,255,255,0.3)"></span>
+              디자인팀
+            </div>
+            <div class="sidebar-item">
+              <span class="item-dot" style="background:rgba(255,255,255,0.3)"></span>
+              random
+            </div>
+          </div>
+
+          <!-- 프로젝트 섹션 -->
+          <div class="sidebar-section" style="margin-top:8px">
+            <div class="section-header">
+              <div class="section-header-left">
+                <span>▾</span> 🔧 프로젝트
+              </div>
+              <span class="section-add">+</span>
+            </div>
+            <div class="sidebar-item item-unread">
+              <span class="item-dot" style="background:#36C5F0"></span>
+              2025-런칭
+              <span class="unread-badge">1</span>
+            </div>
+            <div class="sidebar-item">
+              <span class="item-dot" style="background:rgba(255,255,255,0.3)"></span>
+              개발-피드백
+            </div>
+          </div>
+
+          <!-- 참고용 섹션 (접힘) -->
+          <div class="sidebar-section" style="margin-top:8px; opacity:0.7">
+            <div class="section-header">
+              <div class="section-header-left">
+                <span>▸</span> 📁 참고용
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-content">
+          <div class="mockup-content-inner">
+            <div class="emoji">🎉</div>
+            <p>섹션으로 정리된<br>사이드바 예시예요</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tips -->
+  <p class="section-label">활용 팁</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🔕</div>
+      <h4>자주 안 보는 채널은 접어두기</h4>
+      <p>참고용 섹션은 평소에 접어두면 사이드바가 반으로 줄어들어요.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🎨</div>
+      <h4>이모지로 시각적으로 구분</h4>
+      <p>📢 공지 / 💬 대화 / 🔧 업무처럼 색과 느낌으로 즉시 구분돼요.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔀</div>
+      <h4>드래그로 순서 자유롭게</h4>
+      <p>섹션 자체도 드래그해서 위아래 순서를 바꿀 수 있어요.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">👤</div>
+      <h4>나만 보이는 설정</h4>
+      <p>섹션 구성은 나한테만 적용돼요. 팀원 화면엔 영향 없어요.</p>
+    </div>
+  </div>
+
+  <!-- Example structures -->
+  <p class="examples-title">추천 섹션 구조 예시</p>
+  <p class="examples-sub">팀 규모와 업무 방식에 따라 골라보세요.</p>
+  <div class="example-grid">
+    <div class="example-card ex1">
+      <h4>📌 직무별 구분</h4>
+      <div class="example-item">general</div>
+      <div class="example-item">마케팅팀</div>
+      <div class="example-item">디자인팀</div>
+      <div class="example-item">개발팀</div>
+    </div>
+    <div class="example-card ex2">
+      <h4>🗓️ 중요도별 구분</h4>
+      <div class="example-item">공지사항</div>
+      <div class="example-item">긴급-대응</div>
+      <div class="example-item">일반-업무</div>
+      <div class="example-item">잡담</div>
+    </div>
+    <div class="example-card ex3">
+      <h4>🚀 프로젝트별 구분</h4>
+      <div class="example-item">2025-신제품</div>
+      <div class="example-item">웹사이트-개편</div>
+      <div class="example-item">마케팅-Q2</div>
+      <div class="example-item">아카이브</div>
+    </div>
+    <div class="example-card ex4">
+      <h4>🔄 활동 빈도별</h4>
+      <div class="example-item">매일 보는 곳</div>
+      <div class="example-item">주간 확인</div>
+      <div class="example-item">가끔 참고</div>
+      <div class="example-item">보관용</div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>만든 목적: 우리 팀 <strong>Slack 온보딩</strong>을 돕기 위해 &nbsp;·&nbsp; 내용이 바뀌면 언제든 수정하세요</p>
+</footer>
+
+</body>
+</html>
